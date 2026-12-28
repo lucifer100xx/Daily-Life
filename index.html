@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-w8K3Ip26+otCZzBZ3eqidHADXsSRwDYfRdComRDpM2M=' https://stats.zerostudio.tech; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co https://stats.zerostudio.tech; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Vx6EklbCIXe+8ek69PAajobtW/mMMc6LIeuN3r8wvXA=' https://stats.zerostudio.tech; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co https://stats.zerostudio.tech; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f9f0df">
 <meta name="description" content="DailyTrack is an offline-first personal planner, study timer and reflection journal.">
@@ -301,6 +301,7 @@ body[data-atmosphere=Night] .workspace::before{background-image:linear-gradient(
 
 </style>
 <link rel="stylesheet" href="assets/themes.css">
+<link rel="stylesheet" href="assets/reference.css">
 </head>
 <body>
 <a class="skip" href="#page">Skip to content</a>
@@ -1064,7 +1065,7 @@ function taskLine(t,date,{planner=false,detail=false,idx=0,total=0}={}) {
     ${planner?`<button type="button" class="drag-handle tick" aria-label="Reorder ${esc(t.title)}" title="Drag or choose a direction" data-act="reorder" data-id="${esc(t.id)}" data-date="${date}">${icon('grip')}</button>`:''}
     <span class="block-time">${timeLabel(t.start)}${detail?`<small>${timeLabel(t.end)}${t.end<=t.start?' +1':''}</small>`:''}</span>
     ${mark(cat.icon,cat.color)}
-    <button type="button" class="task-name" data-act="task-open" data-id="${esc(t.id)}" data-date="${date}">${esc(t.title)}${detail||stat!=='pending'&&stat!=='done'?`<small>${esc([detail?full(duration(t.start,t.end)):'',isNow?'Now':statusNames[stat], t.optional?'Optional':'',t.modeBoost?'Mode priority':'',t.modeSuggestion?'Up next · '+t.modeSuggestion:''].filter(Boolean).join(' · '))}</small>`:''}</button>
+    <button type="button" class="task-name" data-act="task-open" data-id="${esc(t.id)}" data-date="${date}">${esc(t.title)}${detail||isNow||stat!=='pending'&&stat!=='done'?`<small>${esc([detail?full(duration(t.start,t.end)):'',isNow?'Now':statusNames[stat], t.optional?'Optional':'',t.modeBoost?'Mode priority':'',t.modeSuggestion?'Up next · '+t.modeSuggestion:''].filter(Boolean).join(' · '))}</small>`:''}</button>
     <button class="tick" type="button" data-act="task-toggle" data-id="${esc(t.id)}" data-date="${date}" aria-label="${esc('Complete '+t.title)}" aria-pressed="${stat==='done'}" ${date>today()?'disabled':''}><b>${stat==='done'?icon('check'):''}</b></button></div>`;
 }
 function recordName(link) {
@@ -1093,14 +1094,19 @@ function mini(sym,color,value,label,act,attrs={}) {
   return `<button type="button" class="mini" style="--tint:${tint(color)}" data-act="${act}"${data(attrs)} aria-label="${esc(label+': '+value+(act==='water'?' · add one glass':''))}">${icon(sym)}<strong>${esc(value)}</strong><small>${esc(label)}</small></button>`;
 }
 function wellnessQuick() {
-  const w=state.wellness[selected]||{};
-  const meals=['breakfast','lunch','dinner'].filter(k=>w.habits?.[k]).length;
-  return panel(selected===today()?'Wellness Today':'Wellness','heart',`<div class="mini-grid">
-    ${mini('drop','var(--cyan)',(w.water??0)+'/'+state.prefs.water,'Water','water',{delta:1})}
-    ${mini('meal','var(--orange)',meals+'/3','Meals','quick-habits')}
-    ${mini('bed','var(--purple)',w.sleep!==''&&w.sleep!=null?w.sleep+' h':'—','Sleep','wellness-edit')}
-    ${mini('heart','var(--green)',w.habits?.exercise?'✓':'—','Exercise','habit',{id:'exercise'})}
-    </div>`,tiny('right','Open Wellness','go',{to:'Wellness'}),'wellness-quick highlight');
+ const w=state.wellness[selected]||{};
+ const meals=['breakfast','lunch','dinner'].filter(k=>w.habits?.[k]).length;
+ const goal=state.prefs.water;
+ const sleep=w.sleep!==''&&w.sleep!=null?w.sleep+'h':'—';
+ const planned=actualTasks(selected).filter(t=>t.cat==='SLEEP'&&duration(t.start,t.end)>=240).reduce((a,t)=>a+duration(t.start,t.end),0)/60;
+ const movement=num(w.walk)+num(w.exercise);
+ const habit=(label,sym,value,progress,color,act,attrs={},detail='')=>`<button type="button" class="habit-meter" data-act="${act}"${data(attrs)} aria-label="${esc(label+': '+value+(act==='water'?' · add one glass':''))}" style="--habit-color:${tint(color)}">${ring(progress,icon(sym),'habit-ring')}<strong>${esc(label)}</strong><span>${esc(value)}</span><small>${esc(detail)}</small></button>`;
+ return panel(selected===today()?'Habits & Wellness':'Wellness','heart',`<div class="habit-rings">
+ ${habit('Water','drop',(w.water??0)+'/'+goal,pct(w.water??0,goal),'#78916a','water',{delta:1},'glasses')}
+ ${habit('Movement','heart',movement?movement+'m':w.habits?.movement||w.habits?.exercise?'Done':'—',movement||w.habits?.movement||w.habits?.exercise?100:0,'#c87b53','wellness-edit',{},'walk & exercise')}
+ ${habit('Sleep','bed',sleep,planned&&w.sleep!==''&&w.sleep!=null?pct(w.sleep,planned):0,'#cfaa56','wellness-edit',{},planned?'Plan '+planned+'h':'Not planned')}
+ ${habit('Meals','meal',meals+'/3',pct(meals,3),'#7494a0','quick-habits',{},'meal check-ins')}
+ </div>${w.mood||w.energy?`<div class="wellness-mood"><span>${w.mood?'Mood: '+esc(w.mood):''}</span><span>${w.energy?'Energy: '+esc(w.energy)+'/5':''}</span></div>`:''}`,tiny('right','Open Wellness','go',{to:'Wellness'}),'wellness-quick highlight');
 }
 function subjectName(code) {return state.courses[code]?.title||(code==='DSA'?'DSA / Java':code==='Practice'?'General study':code)||'General study';}
 function totalsBy(logs, field) {
@@ -1145,8 +1151,7 @@ function dailyStats() {
   const actual=reportsAt(selected).minutes;
   const delta=actual-reportsAt(dateShift(selected,-1)).minutes;
   const days=streak('study',selected>today()?today():selected), score=dailyScore(selected);
-  return `<div class="stat-grid">
-    <section class="stat">${ring(percent??0,`<span>${percent==null?'—':percent+'%'}</span>`)}<div><span class="stat-title">Daily Progress</span><small>${percent==null?(selected>today()?'Future plan':'Unlogged date'):done+' / '+total+' completed'}</small></div></section>
+  return `<section class="stat progress-card" aria-label="Daily progress"><div class="progress-ring">${ring(percent??0,`<strong>${percent==null?'—':percent+'%'}</strong><small>of day done</small>`)}</div><div class="progress-copy"><h2>Today's Progress</h2><p>${percent==null?(selected>today()?'Future plan':'Unlogged date'):done+' of '+total+' routines completed'}</p>${bar(percent??0,'var(--red)')}</div><div class="progress-art" aria-hidden="true"></div></section><div class="stat-grid insights-strip">
     <section class="stat">${mark('academic','var(--green)')}<div><strong class="metric">${full(actual)}</strong><span class="stat-title">Actual Study Time</span><small class="${delta>0?'positive':''}">${delta?(delta>0?'↑ +':'↓ −')+full(Math.abs(delta))+' vs yesterday':'No change vs yesterday'}</small></div></section>
     <section class="stat">${mark('flame','var(--orange)')}<div><strong class="metric">${days} ${days===1?'day':'days'}</strong><span class="stat-title">Current Streak</span><small>Study consistency</small></div></section>
     ${state.prefs.score?`<section class="stat">${mark('bolt','var(--purple)')}<div><strong class="metric">${score==null?'—':score+'%'}</strong><span class="stat-title">Productivity Score <button type="button" class="text-link" aria-label="How the productivity score is calculated" data-act="score">${icon('info')}</button></span></div></section>`:''}</div>`;
@@ -1200,7 +1205,7 @@ function todayPage() {
  const start=routineView==='Routine'&&cp>=6?cp-2:0;
  const quickRows=rows.slice(start);
  const firstName=String(state.profile.name||'').trim();
- return `<section class="hero"><h1>Good <em data-greet>${now.hour<12?'morning':'evening'}</em>${firstName?', '+esc(firstName):''}</h1><p>${shortMottos[weekday(now.date)]}</p><div class="meta-row mobile-current"><small data-live-date></small> <small data-clock></small></div></section>
+ return `<section class="hero"><h1>Good <em data-greet>${now.hour<12?'morning':'evening'}</em>${firstName?', '+esc(firstName):''}</h1><p>${shortMottos[weekday(now.date)]}</p><div class="hero-date"><button type="button" class="btn" data-act="choose-date">${icon('calendar')} <span>${esc(dateLabel(selected))}</span></button><small data-clock></small></div><div class="hero-art" aria-hidden="true"></div></section>
  <div class="dashboard">${dailyStats()}${currentRoutineCard(now,rows)}${focusCard()}${priorityCard()}
  ${panel(selected===today()?"Today's Routine":'Routine · '+formatDate(selected),'calendar',`<div class="intro">${linkButton(dayCount(selected),'choose-date')} · ${esc(d.mode)} Mode</div>${routineView==='Timeline'?timeline(rows):''}<div class="routine scroll-routine">${quickRows.length?quickRows.map(t=>taskLine(t,selected,{detail:routineView==='Timeline'})).join(''):empty('No scheduled tasks for this date.')}</div>${button('View full day · '+rows.length+' tasks','go',{to:'Planner'},'quiet')}`,seg(['Routine','Timeline'],routineView,'routine-view'),'routine-panel highlight')}
  ${wellnessQuick()}${coursesQuick()}${devpathQuick()}${weekCard()}${studyCard()}${academicCard()}${upcoming()}<div class="month-card">${calendar()}</div></div>`;

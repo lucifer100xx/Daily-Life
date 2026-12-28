@@ -29,3 +29,7 @@ The V7 HTML backup SHA-256 is `0DA4EE33188A42AF4726465C2CD6B7354062D705C0B929AF7
 - Legacy V8 theme values map without deleting other fields; unsupported backup theme rejected.
 - Existing timer starts/pauses; mobile navigation and seven scrollable weekly columns verified.
 - Service worker installs (all local assets present); offline refresh preserves journal and selected theme. No local HTTP errors or app JS exceptions. Production Supabase and native-device installation were not tested in this run.
+
+## Reference artwork refinement — December 28, 2026
+
+Actual Chromium screenshots captured with isolated synthetic data for all three themes in desktop 1440×1080 and phone 390×844, including below-fold mobile content. This is a rendered app, not an image of a fabricated interface. Artwork is alpha WebP and its computed background is checked for each theme; mobile progress artwork has a nonzero visible width and appears above the fold. The revised mobile timeline shows six blocks and links to the full day. All three themes × six viewport sizes passed without horizontal page overflow, real dashboard data, ten page routes, seven weekly columns, focus link start/pause, legacy backup validation, theme persistence and offline journal reload. No local HTTP errors or application JS exceptions. Production account/cloud data were not accessed; native device install and sync remain outside this regression.

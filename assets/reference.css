@@ -1,0 +1,207 @@
+/* Reference edition: genuine watercolor artwork, dedicated mobile hierarchy. */
+@font-face{font-family:Life Human;src:url('Nunito-Regular.woff') format('woff');font-weight:400 700;font-display:swap}
+:root{--bg:#fbf1df;--side:#fcf0db;--card:#fff8e9;--raised:#f1e3c8;--text:#442c1c;--muted:#705b45;--edge:#d8bb925d;--warm:#cda67a8c;--red:#ca6b42;--deep:#a9502d;--orange:#a36636;--green:#789162;--cyan:#679498;--purple:#967692;--art:url('art-original.webp');--body:Life Human,system-ui,sans-serif;--gap:13px}
+body[data-theme="Morning Garden"]{--bg:#fbf3e2;--side:#f8edda;--card:#fffaee;--art:url('art-morning.webp');--accent-wash:#e3eacb;--red:#d0774b;--deep:#ae522f}
+body[data-theme="Monsoon Notebook"]{--bg:#faf3e4;--side:#f2efdd;--card:#fef9ec;--raised:#e9ead6;--text:#3c422f;--muted:#68715a;--red:#799468;--deep:#4f7549;--art:url('art-monsoon.webp');--accent-wash:#e3eacb}
+body{background-color:var(--bg);font-size:14px;line-height:1.42}
+.workspace{padding-inline:clamp(14px,1.6vw,26px)}
+/* Art is visible in responsive view, never under text or as a clipped rectangle. */
+.workspace::before,.workspace::after,body[data-atmosphere=Night] .workspace::before{content:none;display:none}
+#sidebar{padding:18px 12px 10px;background:linear-gradient(100deg,#fff7e64d,transparent),var(--pattern),var(--side);position:sticky}
+#sidebar::after{height:min(37vh,300px);background:var(--art) center bottom/105% auto no-repeat;opacity:.96}
+.brand{gap:8px;min-height:64px}
+.brand strong{font-size:clamp(20px,1.7vw,27px)}
+.brand>.icon{color:var(--deep);width:42px;height:42px}
+.profile{min-height:62px;padding-block:10px}
+.profile img{width:43px;height:43px}
+.nav button{min-height:38px;padding:7px 12px;font-size:15px;font-weight:600}
+.nav button[aria-current=page],#mobile button[aria-current=page]{background:linear-gradient(105deg,var(--red),color-mix(in srgb,var(--red),#eec390 18%));border-color:var(--warm);box-shadow:none;color:#3c2618}
+body[data-theme="Monsoon Notebook"] .nav button[aria-current=page],body[data-theme="Monsoon Notebook"] #mobile button[aria-current=page]{background:var(--deep);color:white}
+#topbar{height:56px}
+#topbar .tools .icon-btn{border-radius:12px}
+#topbar .mobile-brand{font:700 21px/1.2 var(--display)}
+.hero{min-height:85px;padding:1px 0 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title date" "motto date";align-items:center;column-gap:16px;overflow:hidden}
+.hero h1{grid-area:title;max-width:none;font-size:clamp(28px,3.05vw,49px);position:relative;z-index:1}
+.hero p{grid-area:motto;max-width:none;margin-top:5px;position:relative;z-index:1;color:#765b43}
+.hero::after{display:none}
+.hero::before{content:none!important}
+.hero-date{grid-area:date;display:grid;justify-items:end;gap:3px;z-index:1}
+.hero-date .btn{font-size:12px;min-height:34px;border-color:var(--warm);padding:6px 9px;background:var(--card)}
+.hero-date small{color:var(--muted)}
+.hero-art{position:absolute;right:13%;bottom:-12px;width:190px;height:90px;background:var(--art) center/contain no-repeat;opacity:.78;pointer-events:none}
+.panel,.stat{background:var(--pattern),var(--card);border:1px solid var(--edge);box-shadow:0 1px 4px #926c3520;border-radius:14px}
+.panel{padding:clamp(12px,1.2vw,17px)}
+.panel-head{gap:5px;margin-bottom:9px}
+.panel-head h2{font-size:clamp(17px,1.45vw,21px);font-weight:700;letter-spacing:-.035em}
+.panel-head h2 .icon{width:19px;height:19px;opacity:.83}
+.panel-head .btn{font-size:11px;border-color:var(--edge);padding:4px 7px}
+.dashboard{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"progress progress progress" "now focus priorities" "routine habits courses" "routine devpath devpath" "week week week" "stats stats stats" "study academic upcoming" "calendar calendar calendar";gap:var(--gap);align-items:stretch}
+.dashboard .progress-card{grid-area:progress}
+.dashboard .stat-grid{grid-area:stats;grid-template-columns:repeat(3,minmax(0,1fr))}
+.progress-card{display:flex;position:relative;overflow:hidden;align-items:center;gap:16px;min-height:112px;padding:13px 20px;isolation:isolate;background:linear-gradient(110deg,#e1e5c7a1,var(--card) 68%),var(--pattern),var(--card);border-color:var(--warm)}
+.progress-card .progress-ring{flex:none}
+.progress-card .ring{--size:83px;--thick:8px;--fill:var(--red);--ring-track:#e3d6b9}
+.progress-card .ring strong{font:700 25px/1.1 var(--display)}
+.progress-card .ring small{font-size:9px;line-height:1.2;color:var(--text)}
+.progress-copy{z-index:1;position:relative;max-width:380px;width:45%}
+.progress-copy h2{font-size:clamp(18px,2vw,26px);margin-bottom:5px}
+.progress-copy p{color:var(--text);font-size:14px;margin-bottom:10px}
+.progress-copy .bar{max-width:235px;height:9px;border:1px solid #bd9a6a45;background:#f1e0c0}
+.progress-art{position:absolute;inset:auto 0 -9px auto;height:155%;width:45%;background:var(--art) right bottom/contain no-repeat;z-index:0;pointer-events:none}
+.dashboard .insights-strip .stat{min-height:69px}
+.dashboard .insights-strip .metric{font-size:clamp(20px,1.8vw,26px)}
+.now-card{background:linear-gradient(100deg,var(--accent-wash),var(--card) 95%),var(--pattern),var(--card)}
+.now-card:after{width:160px;height:110px;bottom:-7px;right:-7px;background:var(--art) right bottom/contain no-repeat;opacity:.78}
+.now-card .now-title,.now-card .list-row,.now-card .actions,.now-card .panel-head{position:relative;z-index:1}
+.now-card .now-title{font-size:clamp(17px,1.5vw,23px)}
+.now-card .next-block{background:#fff9e9e6}
+.now-card .list-row{padding-block:2px}
+.now-card .actions{gap:6px;margin-top:8px}
+.focus-panel{background:radial-gradient(ellipse at 10% 5%,#eac59b64,transparent 58%),var(--pattern),var(--card)}
+.focus-ring{--ring-background:conic-gradient(from 0deg,#c97d49 0%,#de9a62 calc(var(--angle)*.56),#7f9565 var(--angle),var(--ring-track) 0);--ring-track:#e4d6ba;filter:none}
+.focus-ring b{font-family:Georgia,serif;font-size:clamp(24px,2.8vw,39px);letter-spacing:-.04em}
+.focus-ring small{font-size:12px;color:var(--muted)}
+.focus-inner{gap:8px}
+.dashboard .focus-panel .focus-ring{--size:clamp(110px,12vw,154px);--thick:12px}
+.dashboard .focus-meta{gap:4px}
+.dashboard .focus-meta h3{font-size:19px;font-family:Life Serif,Georgia,serif}
+.dashboard .focus-meta small{font-size:11px}
+.dashboard .focus-panel .panel-head{flex-wrap:wrap}
+.dashboard .focus-panel .panel-head h2{font-size:20px}
+.dashboard .focus-panel .panel-head select{max-width:48%}
+.task{border-radius:10px;background:color-mix(in srgb,var(--task-tint,var(--edge)) 20%,var(--card));border-color:color-mix(in srgb,var(--task-tint,var(--edge)) 30%,var(--edge));min-height:47px;position:relative}
+.task.current{background:color-mix(in srgb,var(--task-tint,var(--red)) 35%,var(--card));box-shadow:inset 0 0 0 1px var(--deep);border-color:var(--deep)}
+.task .task-name{font-weight:700;font-size:14px}
+.task .block-time{font-size:12px;color:var(--text)}
+.task .badge-icon{border-radius:50%;background:color-mix(in srgb,var(--tint) 85%,var(--card));color:#fff9ed;box-shadow:0 0 0 1px #9b795232}
+.tick b{border-radius:50%}
+.routine-panel .routine{position:relative;padding-left:14px}
+.routine-panel .routine::before{content:"";position:absolute;top:8px;bottom:8px;left:5px;border-left:2px dotted var(--warm)}
+.routine-panel .task::before{content:"";width:8px;height:8px;border-radius:50%;position:absolute;left:-13px;top:calc(50% - 4px);background:var(--task-tint,var(--green));border:1px solid var(--card)}
+.routine-panel .task.current::before{box-shadow:0 0 0 3px var(--raised)}
+.routine-panel .scroll-routine{max-height:350px}
+.habit-rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
+.habit-meter{border:1px solid var(--edge);background:color-mix(in srgb,var(--habit-color) 7%,var(--card));border-radius:12px;padding:8px 3px;display:grid;justify-items:center;align-content:center;gap:3px;min-width:0}
+.habit-meter:hover{border-color:var(--warm)}
+.habit-meter strong{font-size:12px}
+.habit-meter span{font:700 18px/1.15 Life Serif,Georgia,serif}
+.habit-meter small{font-size:10px;overflow-wrap:anywhere}
+.habit-ring{--size:48px;--thick:5px;--fill:var(--habit-color);--ring-track:var(--raised)}
+.habit-ring .icon{color:var(--habit-color);width:25px;height:25px}
+.wellness-mood{display:flex;justify-content:space-between;gap:6px;font-size:11px;padding:6px 0 0}
+.courses-quick .list-row{min-height:39px;padding-block:4px}
+.courses-quick .badge-icon{height:29px;width:29px;border-radius:50%;font-size:16px}
+.devpath-quick .phase-line{margin-top:9px}
+.week-card .date-strip button{padding:6px 3px;min-height:60px;background:var(--card);border-color:var(--edge)}
+.week-card .date-strip button[aria-pressed=true]{background:var(--deep)}
+.week-card .date-strip button strong{font:700 22px/1.1 var(--display)}
+.week-card .date-strip button small{color:var(--muted)}
+.week-card .date-strip button[aria-pressed=true] small{color:#fff3dc}
+.theme-preview[data-preview="Original Watercolor"]{background-image:url('art-original.webp');background-size:contain;background-repeat:no-repeat}
+.theme-preview[data-preview="Morning Garden"]{background-image:url('art-morning.webp');background-size:contain;background-repeat:no-repeat}
+.theme-preview[data-preview="Monsoon Notebook"]{background-image:url('art-monsoon.webp');background-size:contain;background-repeat:no-repeat}
+@media(min-width:1101px){
+ body[data-theme="Original Watercolor"] .dashboard{grid-template-areas:"routine focus priorities" "courses devpath habits" "week week week" "progress now now" "stats stats stats" "study academic upcoming" "calendar calendar calendar";grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
+ body[data-theme="Original Watercolor"] .dashboard .routine-panel .scroll-routine{max-height:340px}
+ body[data-theme="Original Watercolor"] .dashboard .devpath-quick .phase-line{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-theme="Original Watercolor"] .dashboard .progress-card{min-height:160px}
+ body[data-theme="Original Watercolor"] .dashboard .progress-copy{width:auto;flex:1;padding-right:8px}
+ body[data-theme="Original Watercolor"] .dashboard .progress-art{width:54%;opacity:.52}
+ body[data-theme="Morning Garden"] .dashboard{grid-template-areas:"progress progress progress" "now focus priorities" "routine habits courses" "routine devpath devpath" "week week week" "stats stats stats" "study academic upcoming" "calendar calendar calendar"}
+ body[data-theme="Monsoon Notebook"] .hero-art{width:250px;height:130px;right:10%;opacity:.94}
+ body[data-theme="Monsoon Notebook"] .dashboard{grid-template-areas:"progress progress progress" "now focus priorities" "routine habits courses" "routine devpath devpath" "week week week" "stats stats stats" "study academic upcoming" "calendar calendar calendar"}
+ .dashboard .focus-meta .actions{flex-wrap:wrap}
+ .dashboard .focus-inner{gap:7px}
+ .dashboard .priorities{min-height:0}
+ .week-planner-grid{grid-template-columns:repeat(7,minmax(142px,1fr));gap:6px}
+ .week-planner-grid .record{padding:6px}
+ .week-planner-grid .task{border-radius:8px;padding:6px 5px}
+ .week-planner-grid .task .task-name{font-size:12px}
+ .week-planner-grid .task .block-time{font-size:10px}
+}
+@media(max-width:1100px) and (min-width:681px){
+ .dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"progress progress" "now focus" "routine priorities" "routine habits" "courses devpath" "week week" "stats stats" "study academic" "upcoming calendar"}
+ .dashboard .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .workspace{padding-inline:11px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ #topbar{height:55px;margin-bottom:3px;background:var(--bg);background-image:var(--pattern)}
+ #topbar .mobile-brand{font-size:19px;gap:5px}
+ #topbar .tools{gap:4px}
+ #topbar .tools .icon-btn{min-width:34px;height:34px;min-height:34px;border-radius:10px}
+ .hero{min-height:98px;padding:9px 0 10px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title title" "motto date";column-gap:5px}
+ .hero h1{font-size:clamp(23px,6.3vw,31px);line-height:1.18;max-width:100%;padding-right:31px}
+ .hero p{font-size:19px;line-height:1.05;margin-top:2px;max-width:200px}
+ .hero-art{width:130px;height:106px;right:-10px;bottom:-9px;opacity:.5}
+ .hero-date .btn{font-size:10px;min-height:29px;padding:4px 5px;white-space:nowrap}
+ .hero-date small{font-size:10px;color:var(--muted)}
+ .hero-date{gap:2px}
+ .dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"progress" "now" "routine" "focus" "habits" "priorities" "courses" "devpath" "week" "stats" "study" "academic" "upcoming" "calendar";gap:12px}
+ body[data-theme="Original Watercolor"] .dashboard{grid-template-areas:"progress" "routine" "focus" "habits" "now" "priorities" "courses" "devpath" "week" "stats" "study" "academic" "upcoming" "calendar"}
+ .progress-card{min-height:106px;padding:12px 10px;gap:10px;align-items:center}
+ .progress-card .ring{--size:76px;--thick:7px}
+ .progress-card .ring strong{font-size:24px}
+ .progress-copy{width:58%;z-index:2;max-width:190px}
+ .progress-copy h2{font-size:19px;margin-bottom:4px}
+ .progress-copy p{font-size:12px;line-height:1.25;margin-bottom:7px}
+ .progress-copy .bar{max-width:128px;height:7px}
+ .progress-art{height:130%;width:54%;bottom:-6px;right:-6px;opacity:.88;background-position:right bottom}
+ .dashboard .insights-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .dashboard .insights-strip .stat{min-height:65px}
+ .dashboard .insights-strip .metric{font-size:19px}
+ .routine-panel .panel-head h2{font-size:20px}
+ .routine-panel .intro{display:flex;align-items:center;margin-bottom:7px;font-size:11px}
+ .routine-panel .routine{padding-left:11px}
+ .routine-panel .routine::before{left:2px}
+ .routine-panel .task::before{left:-13px;width:7px;height:7px}
+ .routine-panel .scroll-routine{max-height:none;overflow:visible}
+ .routine-panel .task:nth-child(n+7){display:none}
+ .routine-panel .task{grid-template-columns:34px 52px minmax(0,1fr) 33px;grid-template-rows:auto;gap:6px;min-height:52px;padding:5px 5px;margin-bottom:5px}
+ .routine-panel .task .badge-icon{grid-column:1;grid-row:1;width:32px;height:32px}
+ .routine-panel .task .block-time{grid-column:2;grid-row:1;font-size:10px;line-height:1.25}
+ .routine-panel .task .task-name{grid-column:3;grid-row:1;font-size:13px;font-weight:700;line-height:1.3}
+ .routine-panel .task .tick{grid-column:4;grid-row:1;min-width:33px;min-height:42px}
+ .routine-panel .task .tick b{width:19px;height:19px}
+ .routine-panel .task .task-name small{font-size:10px}
+ .routine-panel .panel-head .btn{min-height:31px;padding:4px 6px;font-size:10px}
+ .dashboard .focus-panel{background:linear-gradient(115deg,#f5dcc1,var(--card) 85%),var(--pattern),var(--card)}
+ body[data-theme="Monsoon Notebook"] .dashboard .focus-panel{background:linear-gradient(120deg,#d9e8d5,var(--card) 85%),var(--pattern),var(--card)}
+ .dashboard .focus-inner{flex-direction:row;gap:12px;text-align:left;justify-content:space-around}
+ .dashboard .focus-ring{--size:118px;--thick:9px}
+ .dashboard .focus-meta h3{font-size:18px}
+ .habit-rings{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .habit-meter{border-color:transparent;background:none;padding:3px 0}
+ .habit-ring{--size:48px}
+ .habit-meter span{font-size:16px}
+ .habit-meter small{font-size:9px}
+ .habit-meter strong{font-size:11px}
+ .now-card .now-title{font-size:18px}
+ .dashboard .now-card:after{width:143px;height:112px;opacity:.8}
+ #mobile{border-top-color:var(--warm)}
+ #mobile button{font-size:11px}
+ #mobile button[aria-current=page]{background:color-mix(in srgb,var(--red) 24%,var(--card));color:var(--deep);border-color:var(--edge)}
+}
+@media(max-width:350px){
+ #topbar .mobile-brand{font-size:16px}
+ .hero h1{font-size:24px}
+ .hero p{font-size:17px}
+ .hero-date .btn{font-size:9px}
+ .progress-copy h2{font-size:17px}
+ .progress-card{gap:7px}
+ .progress-card .ring{--size:65px;--thick:6px}
+ .progress-card .ring strong{font-size:21px}
+ .routine-panel .task{grid-template-columns:27px 46px minmax(0,1fr) 28px;gap:4px}
+ .routine-panel .task .badge-icon{width:27px;height:27px}
+ .routine-panel .task .tick{min-width:28px}
+}
+@media print{.hero-art,.progress-art,.now-card:after{display:none!important}.dashboard{display:block}}
+/* Decorative illustration fills calm whitespace in the original reference view. */
+@media(min-width:1101px){
+ body:has(.dashboard) #topbar .live{visibility:hidden}
+ .dashboard .priorities,.dashboard .focus-panel{position:relative;isolation:isolate}
+ .dashboard .priorities::after,.dashboard .focus-panel::after{content:"";position:absolute;z-index:-1;right:0;bottom:0;width:145px;height:100px;background:var(--art) right bottom/contain no-repeat;opacity:.26;pointer-events:none}
+ body[data-theme="Original Watercolor"] .dashboard .routine-panel .task{min-height:44px;margin-bottom:4px}
+ body[data-theme="Original Watercolor"] .dashboard .routine-panel .scroll-routine{max-height:310px}
+ body[data-theme="Original Watercolor"] .dashboard .devpath-quick .phase-line{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(min-width:1400px){.dashboard .wellness-quick .habit-rings{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.dashboard .wellness-quick .habit-meter{padding:6px 0}.dashboard .wellness-quick .habit-ring{--size:45px}.dashboard .wellness-quick .habit-meter small{font-size:9px}}

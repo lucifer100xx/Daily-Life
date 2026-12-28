@@ -18,6 +18,7 @@ with sync_playwright() as p:
     pg.goto(base+'/index.html',wait_until='domcontentloaded',timeout=25000)
     pg.wait_for_selector('.dashboard .now-card',timeout=15000)
     assert pg.evaluate("document.body.dataset.theme")==themes[0]
+    assert pg.locator(".progress-card").count()==1
     assert pg.evaluate("document.querySelector('.courses-quick').textContent.includes('CSE')"),'real courses'
     assert pg.evaluate("document.querySelector('.devpath-quick').textContent.includes('Phase')"),'real roadmap'
     assert pg.evaluate("document.querySelectorAll('.week-card .date-strip button').length")==7
@@ -32,6 +33,8 @@ with sync_playwright() as p:
         assert pg.locator('.theme-option').count()==3
         pg.locator('.theme-option[data-value="'+theme+'"]').click()
         assert pg.evaluate("document.body.dataset.theme")==theme
+        assert pg.evaluate("getComputedStyle(document.querySelector('.progress-art')).backgroundImage.includes('art-')")
+        assert pg.locator('.habit-meter').count()==4
         assert pg.evaluate("state.journals[today()].writing")== 'QA preserved journal'
         if OUT: pg.screenshot(path=str(OUT/(theme.replace(' ','_')+'_desktop.png')),animations='disabled')
         for width,height in [(320,720),(390,844),(768,1024),(1024,768),(1440,1000),(1920,1080)]:
@@ -39,6 +42,9 @@ with sync_playwright() as p:
             pg.wait_for_timeout(90)
             overflow=pg.evaluate("document.documentElement.scrollWidth > innerWidth+1")
             assert not overflow,(theme,width,pg.evaluate("document.documentElement.scrollWidth"))
+            if width==390:
+                assert pg.evaluate("document.querySelector('.progress-art').getBoundingClientRect().width>100")
+                assert pg.evaluate("document.querySelector('.progress-card').getBoundingClientRect().top<300")
             if width==390 and OUT: pg.screenshot(path=str(OUT/(theme.replace(' ','_')+'_mobile.png')),animations='disabled')
         pg.set_viewport_size({'width':1440,'height':1000})
     pg.reload(wait_until='domcontentloaded');pg.wait_for_selector('.now-card')

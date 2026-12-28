@@ -1,9 +1,9 @@
 'use strict';
 
-const CACHE = 'dailytrack-v8-20261228-watercolor-1';
+const CACHE = 'dailytrack-v8-20261228-watercolor-2';
 const FILES = [
   './index.html', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png',
-  './assets/themes.css', './assets/paper.svg', './assets/heritage-hills.svg', './assets/garden.svg', './assets/monsoon.svg', './assets/sprig.svg', './assets/avatar.webp',
+  './assets/themes.css', './assets/reference.css', './assets/art-original.webp', './assets/art-morning.webp', './assets/art-monsoon.webp', './assets/Nunito-Regular.woff', './assets/paper.svg', './assets/heritage-hills.svg', './assets/garden.svg', './assets/monsoon.svg', './assets/sprig.svg', './assets/avatar.webp',
   './assets/PlayfairDisplay-Bold.woff', './assets/Caveat-Bold.woff',
 ];
 const essential = new Set(FILES.map(path => new URL(path, self.registration.scope).href));
