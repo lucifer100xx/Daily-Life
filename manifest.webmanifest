@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "DailyTrack — Personal Life OS",
-  "short_name": "DailyTrack",
+  "name": "Daily Life \u2014 Personal Life OS",
+  "short_name": "Daily Life",
   "description": "An offline-first daily planner, focus timer and journal.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080c12",
-  "theme_color": "#080c12",
+  "background_color": "#f9f0df",
+  "theme_color": "#f9f0df",
   "icons": [
     {
       "src": "assets/icon-192.png",

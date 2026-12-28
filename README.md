@@ -1,6 +1,6 @@
-# DailyTrack V8.0 — Personal Life OS
+# Daily Life V8 — Personal Life OS
 
-DailyTrack Samurai Edition runs as a static, offline-first web app. The original timetable supplies seven weekly schedules, six courses, nine recurring class blocks, the meal rhythm, and the six DevPath phases.
+Daily Life Watercolor Edition runs as a static, offline-first web app. The original timetable supplies seven weekly schedules, six courses, nine recurring class blocks, the meal rhythm, and the six DevPath phases.
 
 ## Run locally
 
@@ -39,16 +39,10 @@ Local data uses IndexedDB with small local checkpoints. Dated tasks keep their o
 
 See [TESTING.md](TESTING.md) for the executed checks and remaining verification limits.
 
-## Artwork
+## Artwork and appearance
 
-The visual reference was supplied as a PNG in Downloads. The six runtime WebP files are separate illustrations generated with the built-in ImageGen tool, then resized and compressed locally. Dashboard elements use live HTML, CSS and SVG. The PWA icons are in `assets/icon-192.png` and `assets/icon-512.png`.
+Three supported themes: **Original Watercolor** (default), **Morning Garden** and **Monsoon Notebook**. Change them from the top-bar sun icon or Settings. Previous appearance settings map to a corresponding new theme; routine, profile, history, sync scope, categories, and backup format remain V8-compatible.
 
-### ImageGen prompt set
+Original vector landscape art, paper grain, botanical ornament and app icons are shipped locally in assets. Playfair Display and Caveat are bundled as subsets under their included SIL Open Font Licenses. The Dashboard uses real stored schedule, study, course, roadmap and wellness records, never mock statistics. Weekly calendar uses horizontally scrollable day columns on small screens, with existing drag/reorder and edit controls. Current study blocks link directly to the existing focus timer, without discarding an active interval.
 
-- `assets/hero-sunset.webp` — Generate a wide background-only game environment illustration, landscape 3:2, for a premium dark Japanese autumn productivity dashboard. Cinema-grade polished realistic digital painting with delicate anime background craftsmanship. Snowcap Mount Fuji under a coral orange sunset centered at 60% x, low glowing round sun at 72% x, three-tier glowing Japanese pagoda at 88% x, branches of vivid crimson maple leaves framing top. LEFT THIRD remains almost without detail in very dark navy misty forest for light text overlay. Fuji peak, sun and pagoda all visible inside the middle horizontal 50% of image height so they survive wide cropping. Palette deep midnight #080C12, charcoal, muted violet mountain, molten orange, scarlet. High atmosphere. No text, no UI, no panels.
-- `assets/samurai-moon.webp` — Portrait 2:3 background art only, premium cinematic Japanese landscape in a meticulously painted semi-real game background style. Lone dark samurai silhouette standing on a rocky ridge, seen from behind, against a giant glowing orange full moon. Crimson maple branches in lower corners, midnight soft haze above, tall grasses and rocky texture below. Warm rim lighting, restrained palette of deep midnight blue, red orange and charcoal. Person and moon centered in lower two-thirds. No lettering, no UI.
-- `assets/focus-lantern.webp` — Wide background-only landscape illustration for a small dark interval timer card, premium cinematic Japanese interior at sunset, exquisitely detailed game environment painting. Antique square glowing shoji lantern low at far left edge, a few scarlet maple leaves entering at upper left edge, Japanese shoji window with distant twilight at far right edge, dim near-black charcoal center as text negative space. Warm amber highlights, reddish brown and muted navy. No text, objects centered at edges, no UI.
-- `assets/autumn-leaves.webp` — A sparse decorative branch of vivid crimson Japanese maple leaves, foliage diagonally placed along the outer right and lower edges, art for layering over the edge of a dark Japanese cinematic productivity dashboard. Delicate detail, glowing warm rim light. Real alpha background, clean cutout, no shadows outside the foliage, no text, no UI.
-- `assets/mountain-footer.webp` — Wide atmospheric Japanese late autumn mountain landscape background illustration, premium realistic game environment painting. Foreground jagged rocks and vivid red maple branch concentrated at the far right and bottom edge with a few drifting leaves, large dark navy negative space center and left, distant dark mountain silhouettes and wisps of rust tinted dusk mist. No text or UI.
-- `assets/avatar.webp` — Square icon portrait for a Japanese autumn themed personal productivity dashboard. Painted backlit portrait of anonymous samurai in dark clothing and a modest traditional travel hat, waist up, sunset orange and muted cherry red behind, deep charcoal silhouette. Strong graphic clarity at tiny sizes, no lettering, no UI.
-
+The updated service worker precaches every shipped asset so the previously missing images no longer block PWA installation. Original backup HTML and SQL remain unchanged.

@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-OHSPDZB4pLEQQeEqxn4O3XuLtS8dYZLehW/wH6dTnWc=' https://stats.zerostudio.tech; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co https://stats.zerostudio.tech; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-w8K3Ip26+otCZzBZ3eqidHADXsSRwDYfRdComRDpM2M=' https://stats.zerostudio.tech; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co https://stats.zerostudio.tech; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080c12">
+<meta name="theme-color" content="#f9f0df">
 <meta name="description" content="DailyTrack is an offline-first personal planner, study timer and reflection journal.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<title>DailyTrack V8.0 — Personal Life OS</title>
+<title>Daily Life — Personal Life OS</title>
 <style>
 
 :root{color-scheme:dark;--bg:#080c12;--side:#0b1017;--card:#15181f;--raised:#1d2028;--text:#f8f5f2;--muted:#b5b3bd;--edge:#ffffff21;--warm:#c3836980;--red:#ef3340;--deep:#991b24;--orange:#ffad55;--green:#36efb0;--cyan:#58e0f5;--purple:#d49aff;--radius:17px;--gap:14px;--side-w:244px;--body:"Segoe UI",system-ui,sans-serif;--display:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
@@ -34,20 +34,15 @@ small{font-size:.85em}
 .icon{width:1.23em;height:1.23em;display:inline-block;flex:none;vertical-align:-.23em}
 .shell{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);min-height:100vh}
 .workspace{position:relative;isolation:isolate;min-width:0;padding:0 clamp(15px,1.5vw,28px) 34px}
-.workspace::before,.workspace::after{content:"";position:absolute;inset:0 0 auto;height:254px;z-index:-1;pointer-events:none;background:linear-gradient(0deg,var(--bg),transparent 42%),linear-gradient(90deg,var(--bg) 1%,#080c126d 39%,#080c1210 71%,var(--bg)),var(--hero,url('assets/hero-sunset.webp')) center 48%/cover no-repeat}
-.workspace::after{inset:auto 0 0;height:245px;background:linear-gradient(180deg,var(--bg),transparent),url('assets/mountain-footer.webp') right bottom/cover no-repeat;opacity:.65}
+.workspace::before,.workspace::after{content:"";position:absolute;inset:0 0 auto;height:254px;z-index:-1;pointer-events:none;background:linear-gradient(0deg,var(--bg),transparent 42%),linear-gradient(90deg,var(--bg) 1%,#080c126d 39%,#080c1210 71%,var(--bg)),var(--hero,url('assets/heritage-hills.svg')) center 48%/cover no-repeat}
+.workspace::after{inset:auto 0 0;height:245px;background:linear-gradient(180deg,var(--bg),transparent),url('assets/heritage-hills.svg') right bottom/cover no-repeat;opacity:.65}
 body[data-atmosphere=Morning] .workspace::before{filter:sepia(.22) saturate(.82) brightness(1.12)}
 body[data-atmosphere=Afternoon] .workspace::before{filter:saturate(.84) brightness(1.13)}
 body[data-atmosphere=Night] .workspace::before{filter:hue-rotate(16deg) saturate(.65) brightness(.64)}
-body[data-theme="Golden Sunrise"]{--orange:#ffd787;--red:#cb762c;--deep:#95511e;--card:#221b18;--side:#171115;--bg:#100c0b}
-body[data-theme="Midnight Samurai"]{--orange:#a3c0ff;--red:#717bd8;--deep:#453d8f;--card:#161b2c;--side:#0e1325;--bg:#0a0e1c}
-body[data-theme="Forest Zen"]{--orange:#dbd593;--red:#438763;--deep:#266046;--card:#17251f;--side:#101b14;--bg:#0b1510}
-body[data-theme="Minimal Light"]{color-scheme:light;--orange:#a9500c;--red:#bd2534;--deep:#9b1928;--text:#1e1b20;--muted:#5c5663;--bg:#f6f0e8;--card:#fffaf5;--raised:#eee4de;--side:#f9f3ec;--edge:#3a182c32;--cyan:#087287;--green:#056f52;--purple:#8639aa;--warm:#ab684a80}
-body[data-theme="Minimal Light"] .workspace::before{opacity:.25}
 body[data-density=Compact]{--gap:10px}
 body[data-collapsed=true]{--side-w:76px}
 #sidebar{background:var(--side);border-right:1px solid var(--edge);position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;padding:14px 14px 0;overflow:auto;isolation:isolate}
-#sidebar::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:min(35vh,342px);background:linear-gradient(180deg,var(--side),transparent 44%),url('assets/samurai-moon.webp') center 57%/cover no-repeat;opacity:.96;pointer-events:none}
+#sidebar::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:min(35vh,342px);background:linear-gradient(180deg,var(--side),transparent 44%),url('assets/heritage-hills.svg') center 57%/cover no-repeat;opacity:.96;pointer-events:none}
 .brand{display:flex;align-items:center;text-align:left;gap:10px;padding:3px 4px 13px;border-bottom:1px solid var(--edge);width:100%;min-height:66px}
 .brand>.icon{width:47px;height:47px;color:#ff4145;filter:drop-shadow(0 0 7px #ee33364d)}
 .brand strong{font:800 24px/1.05 var(--display);letter-spacing:-.04em;white-space:nowrap}
@@ -113,7 +108,7 @@ body[data-collapsed=true] #sidebar .profile img{width:39px;height:39px}
 .ring::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(var(--fill) var(--angle,0%),var(--ring-track) 0);mask:radial-gradient(farthest-side,transparent calc(100% - var(--thick) - 1px),#000 calc(100% - var(--thick)));z-index:-1}
 .ring::after{content:"";position:absolute;inset:var(--thick);border-radius:inherit;z-index:-2;background:#130f15a3}
 .ring span{font-weight:800}
-.focus-panel{background:linear-gradient(90deg,#220b1060,#100c13b0 48%,#160d1656),url('assets/focus-lantern.webp') center 52%/cover,var(--card);color:#fff;min-height:226px;border-color:#f090648a}
+.focus-panel{background:linear-gradient(90deg,#220b1060,#100c13b0 48%,#160d1656),url('assets/garden.svg') center 52%/cover,var(--card);color:#fff;min-height:226px;border-color:#f090648a}
 .focus-inner{display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.8vw,27px)}
 .focus-ring{--size:clamp(112px,11.3vw,188px);--thick:clamp(9px,.94vw,15px);--fill:#ff5c65;--ring-track:#f871754d;filter:drop-shadow(0 0 15px #fb444364)}
 .focus-ring b{display:block;font:800 clamp(25px,3vw,44px)/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -232,7 +227,7 @@ th,td{padding:7px 8px;border-bottom:1px solid var(--edge);white-space:nowrap}
 body[data-layout="Wide routine"] .dashboard-grid{grid-template-columns:minmax(0,1.46fr) minmax(0,1fr)}
 body[data-density=Compact] .task{min-height:38px}
 body[data-motion=Gentle] .icon-btn,body[data-motion=Gentle] .btn{transition:border-color .22s,background-color .22s}
-body[data-motion=Gentle]:not([data-hidden=true]) .hero::before{content:"";position:absolute;top:32px;right:27%;width:80px;height:65px;background:url('assets/autumn-leaves.webp') center/contain no-repeat;pointer-events:none;opacity:.34;animation:drift 13s ease-in-out infinite;z-index:-1}
+body[data-motion=Gentle]:not([data-hidden=true]) .hero::before{content:"";position:absolute;top:32px;right:27%;width:80px;height:65px;background:url('assets/sprig.svg') center/contain no-repeat;pointer-events:none;opacity:.34;animation:drift 13s ease-in-out infinite;z-index:-1}
 @keyframes drift{50%{transform:translate(-24px,22px) rotate(13deg);opacity:.14}}
 @media(min-width:1520px){:root{--side-w:clamp(254px,16.5vw,302px);--gap:16px}.dashboard{grid-template-columns:minmax(0,1fr) minmax(285px,26.7%)}.workspace{padding-inline:clamp(18px,1.45vw,30px)}.brand strong{font-size:27px}.nav button{font-size:17px;min-height:46px}.profile img{width:61px;height:61px}}
 @media(min-width:1120px){.rail{margin-top:-93px}.dashboard .stats{order:0}}
@@ -274,7 +269,7 @@ body[data-motion=Gentle]:not([data-hidden=true]) .hero::before{content:"";positi
 .stat small{max-width:23ch}
 .stat .stat-title{line-height:1.22}
 .workspace::before{background-position:center,center,10% 53%;background-size:cover,cover,80% auto}
-body[data-motion=Full]:not([data-hidden=true]) .hero::before{content:"";position:absolute;top:32px;right:27%;width:110px;height:82px;background:url('assets/autumn-leaves.webp') center/contain no-repeat;pointer-events:none;opacity:.44;animation:drift 10s ease-in-out infinite;z-index:-1}
+body[data-motion=Full]:not([data-hidden=true]) .hero::before{content:"";position:absolute;top:32px;right:27%;width:110px;height:82px;background:url('assets/sprig.svg') center/contain no-repeat;pointer-events:none;opacity:.44;animation:drift 10s ease-in-out infinite;z-index:-1}
 body[data-motion=Full]:not([data-hidden=true]) .focus-ring{animation:lantern-bloom 6s ease-in-out infinite}
 @keyframes lantern-bloom{50%{filter:drop-shadow(0 0 20px #fb444388)}}
 @media(min-width:1120px){.priorities{min-height:225px}.calendar .dow{padding-top:5px}.calendar:not(.planner-calendar *) button{min-height:29px}.stat{min-height:94px}.workspace::before{height:236px}.focus-panel{min-height:225px}}
@@ -292,7 +287,7 @@ body[data-motion=Full]:not([data-hidden=true]) .focus-ring{animation:lantern-blo
 .study-actions{flex:none;gap:3px}
 .study-actions .icon-btn{min-width:32px;height:32px;font-size:16px}
 .workspace::before{mask-image:linear-gradient(90deg,#000 0%,#000 72%,transparent 86%);background-size:cover,cover,77% auto;background-position:center,center,5% 52%}
-body[data-atmosphere=Night] .workspace::before{background-image:linear-gradient(0deg,var(--bg),transparent 43%),linear-gradient(90deg,var(--bg),#080c127a 38%,#08132736 75%),url('assets/samurai-moon.webp');background-position:center,center,54% 49%;background-size:cover,cover,63% auto;filter:hue-rotate(145deg) saturate(.42) brightness(.7)}
+body[data-atmosphere=Night] .workspace::before{background-image:linear-gradient(0deg,var(--bg),transparent 43%),linear-gradient(90deg,var(--bg),#080c127a 38%,#08132736 75%),url('assets/heritage-hills.svg');background-position:center,center,54% 49%;background-size:cover,cover,63% auto;filter:hue-rotate(145deg) saturate(.42) brightness(.7)}
 @media(min-width:1120px){
  .dashboard-grid{grid-template-rows:auto auto auto;align-items:stretch}
  .dashboard-grid>.stack{display:contents}
@@ -305,6 +300,7 @@ body[data-atmosphere=Night] .workspace::before{background-image:linear-gradient(
 @media(max-width:680px){.workspace::before,body[data-atmosphere=Night] .workspace::before{background-size:cover,cover,cover}}
 
 </style>
+<link rel="stylesheet" href="assets/themes.css">
 </head>
 <body>
 <a class="skip" href="#page">Skip to content</a>
@@ -559,7 +555,7 @@ const modeDefaults = {
   Normal:{boost:'',reduce:'None'},University:{boost:'CLASS,STUDY',reduce:'None'},Exam:{boost:'STUDY,CLASS',reduce:'None'},
   Project:{boost:'PROJECT,DSA',reduce:'None'},'Low Energy':{boost:'CLASS',reduce:'Optional'},Recovery:{boost:'HEALTH,BREAK,SLEEP',reduce:'Study'},Custom:{boost:'',reduce:'None'}
 };
-const defaultPrefs = {zone:'Asia/Dhaka',clock24:false,dateFormat:'Month first',target:360,water:8,theme:'Crimson Samurai',atmosphere:'Auto',motion:'Gentle',density:'Comfortable',layout:'Balanced',score:true,gamify:true,sound:false,soundVolume:0.4,focus:25,short:5,long:15,autoSync:true,reminders:false,notifications:false,lead:10,quietStart:'22:00',quietEnd:'06:00',hydrationEvery:120,bedtime:'21:15',reflection:'20:45',focusReminder:'',weights:{routine:40,focus:30,priorities:20,academic:10,projects:0,habits:0},excludeOptional:true};
+const defaultPrefs = {zone:'Asia/Dhaka',clock24:false,dateFormat:'Month first',target:360,water:8,theme:'Original Watercolor',atmosphere:'Auto',motion:'Gentle',density:'Comfortable',layout:'Balanced',score:true,gamify:true,sound:false,soundVolume:0.4,focus:25,short:5,long:15,autoSync:true,reminders:false,notifications:false,lead:10,quietStart:'22:00',quietEnd:'06:00',hydrationEvery:120,bedtime:'21:15',reflection:'20:45',focusReminder:'',weights:{routine:40,focus:30,priorities:20,academic:10,projects:0,habits:0},excludeOptional:true};
 const habitDefaults = {breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',snack:'Snack',produce:'Fruit or vegetables',movement:'Walk / movement',exercise:'Exercise',screens:'Screen-free wind-down'};
 const semesterId = 'original-semester';
 const legacyTime = t => {const [,h,m,p] = t.match(/(\d+):(\d+)\s*(AM|PM)/); return pad(+h%12+(p==='PM'?12:0))+':'+m;};
@@ -605,6 +601,7 @@ let lastToday;
 let undoAction = null;
 function readWorkspace(key) { return durableRead(workspaceKey+key); }
 function save({sync = true} = {}) {
+  state.prefs.theme=normalizeTheme(state.prefs.theme);
   if (!persist(workspaceKey+scope,state)) return false;
   if (sync) scheduleSync();
   return true;
@@ -888,7 +885,7 @@ function flushKey(key) {
 
 // Shared components and navigation
 const glyphs = {
-  torii:'M2 3q10 5 20 0l-2 4q-8 2-16 0z M4 10h16 M6 8l1 14 M18 8l-1 14 M3 13h18 M12 8v5',
+  torii:'M12 3v2M5 6l1.5 1.5M19 6l-1.5 1.5M3 13h2m14 0h2M8 13a4 4 0 0 1 8 0M4 16q4-3 8 1 4-4 8-1M12 22v-6M7 21q-4-4-3-7 6 1 8 7M17 21q4-4 3-7-6 1-8 7',
   today:'m2 11 10-8 10 8M5 10v11h5v-6h4v6h5V10', calendar:'M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 3v4m10-4v4M3 10h18m-14 5h2m4 0h2m-8 3h2',
   timer:'M5.3 6a9 9 0 1 0 13.4 0M12 2v9m0-3a4 4 0 1 0 4 4', target:'M20.5 10a9 9 0 1 1-6.7-6.8M15.9 11a4.4 4.4 0 1 1-3.5-3.4M12 12l8-8m-2 1 1-3 1 2 2 1-3 1',
   academic:'m2 9 10-5 10 5-10 5zm4 2v6q6 5 12 0v-6m4-2v6', projects:'m12 3 10 5-10 5-10-5zm-10 9 10 5 10-5M2 16l10 5 10-5',
@@ -910,7 +907,10 @@ const glyphs = {
   grid:'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z'
 };
 const routes = {Today:'today',Planner:'calendar',Focus:'timer',Academic:'academic',Projects:'projects',Roadmap:'roadmap',Wellness:'heart',Analytics:'analytics',Journal:'journal',Settings:'settings'};
-const themes = ['Crimson Samurai','Golden Sunrise','Midnight Samurai','Forest Zen','Minimal Light'];
+const themes = ['Original Watercolor','Morning Garden','Monsoon Notebook'];
+// Old appearance preferences map forward without touching any workspace data.
+const legacyThemes = {'Crimson Samurai':'Original Watercolor','Golden Sunrise':'Morning Garden','Midnight Samurai':'Original Watercolor','Forest Zen':'Monsoon Notebook','Minimal Light':'Original Watercolor'};
+function normalizeTheme(value){return themes.includes(value)?value:(legacyThemes[value]||themes[0]);}
 const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const icon = (name) => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[name]||glyphs.list}"/></svg>`;
 const data = attrs => entries(attrs).map(([k,v])=>` data-${k}="${esc(v)}"`).join('');
@@ -1003,26 +1003,26 @@ function avatarSource() {
 }
 function renderNav() {
   const p=state.profile, sem=state.semesters[p.semester]?.title||'';
-  $('#sidebar').innerHTML=`<button type="button" class="brand" data-act="go" data-to="Today" aria-label="DailyTrack home">${icon('torii')}<span class="brand-copy"><strong>DailyTrack</strong><span class="version">V8.0</span><small>Personal Life OS</small></span></button>
+  $('#sidebar').innerHTML=`<button type="button" class="brand" data-act="go" data-to="Today" aria-label="Daily Life home">${icon('torii')}<span class="brand-copy"><strong>Daily Life</strong><span class="version">V8.0</span><small>Personal Life OS</small></span></button>
   <button type="button" class="profile" data-act="profile" aria-label="Edit profile"><img src="${esc(avatarSource())}" width="52" height="52" alt=""><span class="profile-copy"><strong>${esc(p.name||'My profile')}</strong><small>${esc([p.department,p.semesterLabel||sem||p.university].filter(Boolean).join(' · '))}</small></span></button>
   <nav class="nav" aria-label="Sections">${Object.keys(routes).map(navButton).join('')}</nav>${tiny(document.body.dataset.collapsed==='true'?'right':'left','Toggle sidebar','collapse',{},'collapse')}`;
-  $('#mobile').innerHTML=['Today','Planner','Focus','Analytics'].map(navButton).join('')+`<button type="button" data-act="more" ${!['Today','Planner','Focus','Analytics'].includes(route)?'aria-current="page"':''}>${icon('more')}More</button>`;
+  $('#mobile').innerHTML=['Today','Planner','Focus','Journal'].map(navButton).join('')+`<button type="button" data-act="more" ${!['Today','Planner','Focus','Journal'].includes(route)?'aria-current="page"':''}>${icon('more')}More</button>`;
 }
 function renderTop() {
   const pending=items(state.notifications).some(n=>!n.read&&(!n.snooze||n.snooze<=Date.now()));
   const status=cloudStatus();
-  $('#topbar').innerHTML=`<button type="button" class="mobile-brand" data-act="go" data-to="Today">${icon('torii')} DailyTrack</button>
+  $('#topbar').innerHTML=`<button type="button" class="mobile-brand" data-act="go" data-to="Today">${icon('torii')} Daily Life</button>
   <div class="live">${icon('calendar')}<span data-live-date></span><span class="clock" data-clock></span></div>
   <div class="tools">${tiny('search','Search','search')}${tiny('bell','Notifications','notifications').replace('</button>',(pending?'<i class="dot error"></i>':'')+'</button>')}
   ${tiny('cloud',status.text,'cloud').replace('</button>',(status.dot?`<i class="dot ${status.dot==='error'?'error':''}"></i>`:'')+'</button>')}
-  ${tiny('flame','Switch theme','theme',{},'flare')}</div>`;
+  ${tiny('sun','Choose theme','theme-picker',{},'flare')}</div>`;
 }
 function animateState(now=clockAt()) {
   const phase=now.hour<5||now.hour>=21?'Night':now.hour<12?'Morning':now.hour<17?'Afternoon':'Evening';
   document.body.dataset.atmosphere=state.prefs.atmosphere==='Auto'?phase:state.prefs.atmosphere;
   document.body.dataset.hidden=String(document.hidden);
   const greeting=$('[data-greet]');
-  if (greeting&&greeting.textContent!==phase+'!')greeting.textContent=phase+'!';
+  if (greeting&&greeting.textContent!==phase.toLowerCase())greeting.textContent=phase.toLowerCase();
   $$('[data-live-date]').forEach(el=>{const text=dateLabel(now.date);if(el.textContent!==text)el.textContent=text;});
   $$('[data-clock]').forEach(el=>{const text=timeLabel(now.time).replace(/ (AM|PM)$/,':'+now.second+' $1')+(state.prefs.clock24?':'+now.second:'');if(el.textContent!==text)el.textContent=text;});
 }
@@ -1053,10 +1053,14 @@ function dayCount(date) {
   const p=progress(date);
   return date>today()?p.total+' planned':p.done+'/'+p.total+' done';
 }
-function catOf(task) {return state.categories[task.cat]||defaultCats[task.cat]||{title:task.cat||'Task',icon:'list',color:'#aeadbc'};}
+const routinePalette={MORNING:'#c68f50',SLEEP:'#9983a9',HEALTH:'#789368',BREAK:'#d3a35a',FREE:'#d18f74',STUDY:'#73965f',DSA:'#8c8eb0',CLASS:'#c77e5a',PROJECT:'#6992a0'};
+function catOf(task) {
+ const c=state.categories[task.cat]||defaultCats[task.cat]||{title:task.cat||'Task',icon:'list',color:'#8e9277'};
+ return c.color===defaultCats[task.cat]?.color?{...c,color:routinePalette[task.cat]||c.color}:c;
+}
 function taskLine(t,date,{planner=false,detail=false,idx=0,total=0}={}) {
   const cat=catOf(t), stat=taskStatus(t,date), c=activeTask(), isNow=c?.task.id===t.id&&c.date===date&&stat!=='done';
-  return `<div class="task ${isNow?'current':''} ${stat==='done'?'complete':''} ${planner?'planner-row':''}" data-task-drop="${esc(t.id)}" data-drop-date="${date}" ${planner?'draggable="true"':''}>
+  return `<div class="task ${isNow?'current':''} ${stat==='done'?'complete':''} ${planner?'planner-row':''}" style="--task-tint:${tint(cat.color)}" data-task-drop="${esc(t.id)}" data-drop-date="${date}" ${planner?'draggable="true"':''}>
     ${planner?`<button type="button" class="drag-handle tick" aria-label="Reorder ${esc(t.title)}" title="Drag or choose a direction" data-act="reorder" data-id="${esc(t.id)}" data-date="${date}">${icon('grip')}</button>`:''}
     <span class="block-time">${timeLabel(t.start)}${detail?`<small>${timeLabel(t.end)}${t.end<=t.start?' +1':''}</small>`:''}</span>
     ${mark(cat.icon,cat.color)}
@@ -1148,26 +1152,58 @@ function dailyStats() {
     ${state.prefs.score?`<section class="stat">${mark('bolt','var(--purple)')}<div><strong class="metric">${score==null?'—':score+'%'}</strong><span class="stat-title">Productivity Score <button type="button" class="text-link" aria-label="How the productivity score is calculated" data-act="score">${icon('info')}</button></span></div></section>`:''}</div>`;
 }
 const shortMottos=['Small steps make steady progress.','Give the task in front of you your full attention.','Make space for a break before the next task.','Keep a promise to yourself today.','One focused block is a good place to begin.','Build the day around what matters most.','Take a breath. Begin again.'];
-function todayPage() {
-  const now=clockAt(), d=dayOf();
+function currentRoutineCard(now,rows) {
   const active=activeTask(now);
   const c=active?.task;
-  const rows=ordered(d);
-  const cp=rows.findIndex(t=>c?.id===t.id&&active.date===selected);
-  const start=routineView==='Routine'&&cp>=6?cp-2:0;
-  const quickRows=rows.slice(start);
-  const elapsed=c?mins(now.time)-mins(c.start)+(active.date!==now.date?1440:0):0;
-  const left=c?Math.max(0,duration(c.start,c.end)-elapsed):0;
-  const mobileTask=selected===now.date&&c?`<div class="list-row">${mark(catOf(c).icon,catOf(c).color)}<div class="grow">${linkButton(c.title,'task-open',{id:c.id,date:active.date})}<small>Until ${timeLabel(c.end)} · ${full(left)} left</small>${bar(pct(elapsed,duration(c.start,c.end)),catOf(c).color)}</div></div>`:empty(selected===now.date?'No scheduled task right now.':dayCount(selected));
-  return `<section class="hero"><h1>Good <em data-greet>${now.hour<12?'Morning':'Evening'}!</em></h1><p>${shortMottos[weekday(now.date)]}</p><div class="meta-row mobile-current"><small data-live-date></small> <small data-clock></small></div></section>
-    <div class="dashboard"><div class="dashboard-main">${dateStrip()}${panel('Current task','target',mobileTask,'','mobile-current')}
-    ${dailyStats()}<div class="dashboard-grid">
-      <div class="stack">${focusCard()}
-      ${panel(selected===today()?"Today's Routine":'Routine · '+formatDate(selected),'calendar',`<div class="intro">${linkButton(dayCount(selected),'choose-date')} · ${esc(d.mode)} Mode</div>${routineView==='Timeline'?timeline(rows):''}<div class="routine scroll-routine">${quickRows.length?quickRows.map(t=>taskLine(t,selected,{detail:routineView==='Timeline'})).join(''):empty('No scheduled tasks for this date.')}</div>${start?button('See all '+rows.length+' tasks','go',{to:'Planner'},'quiet'):''}`,seg(['Routine','Timeline'],routineView,'routine-view'),'routine-panel highlight')}
-      </div>
-      <div class="stack">${priorityCard()}${studyCard()}${academicCard()}</div>
-    </div></div>
-    <aside class="rail" aria-label="Calendar and upcoming activity">${calendar()}${upcoming()}${wellnessQuick()}</aside></div>`;
+  const current=selected===now.date&&c&&taskStatus(c,active.date)!=='done'&&!['skipped','moved'].includes(c.status)?c:null;
+  const next=selected===now.date
+    ? [...rows].filter(t=>t.start>now.time&&!['done','skipped','moved'].includes(t.status)).sort((a,b)=>a.start.localeCompare(b.start))[0]
+    : [...rows].filter(t=>!['done','skipped','moved'].includes(t.status)).sort((a,b)=>a.start.localeCompare(b.start))[0];
+  const target=current||next;
+  const targetDate=current?active.date:selected;
+  const focusable=target&&['STUDY','DSA','CLASS','PROJECT'].includes(target.cat);
+  let content=empty(selected===now.date?'No more scheduled tasks today. Take a moment to rest.':'No pending task on this date.');
+  if(target) {
+    const elapsed=current?mins(now.time)-mins(current.start)+(active.date!==now.date?1440:0):0;
+    const left=current?Math.max(0,duration(current.start,current.end)-elapsed):duration(target.start,target.end);
+    content=`<div class="list-row">${mark(catOf(target).icon,catOf(target).color)}<div class="grow"><div class="now-title">${esc(target.title)}</div><small>${esc(current?'Until '+timeLabel(target.end)+' · '+full(left)+' left':timeLabel(target.start)+' · '+full(left))}</small>${current?bar(pct(elapsed,duration(target.start,target.end)),catOf(target).color):''}</div></div>
+      <div class="actions">${focusable&&selected===now.date?button(timer.activity==='ready'&&timer.phase==='focus'?'Start focus':'Open focus','current-focus',{id:target.id,date:targetDate},'primary','play'):button('View task','task-open',{id:target.id,date:targetDate},'primary','arrow')}${button('Edit','task-edit',{id:target.id,date:targetDate},'quiet','edit')}</div>${current&&next?`<div class="next-block"><small>Next up · ${esc(timeLabel(next.start))}</small>${linkButton(next.title,'task-open',{id:next.id,date:selected})}</div>`:''}`;
+  }
+  return panel(selected!==now.date?'Selected day':current?'Current routine':'Up next','target',content,'','now-card highlight');
+}
+function coursesQuick() {
+  const list=items(state.courses).filter(c=>c.semester===state.profile.semester);
+  const colors=['#c77952','#779365','#bc9858','#6e9aa1','#a68aa7'];
+  return panel('My courses','academic',list.length?list.slice(0,5).map((c,i)=>{
+    const value=recordProgress(c);
+    return `<div class="list-row">${mark('book',colors[i%colors.length])}<div class="grow"><button class="text-link course-title" data-act="edit-record" data-kind="courses" data-id="${esc(c.id)}">${esc(c.code+' · '+c.title)}</button>${bar(value,colors[i%colors.length])}</div><small>${value}%</small></div>`;
+  }).join(''):empty('Add a course in Academic.'),button('View all','go',{to:'Academic'},'quiet'),'courses-quick');
+}
+function devpathQuick() {
+  const phases=items(state.roadmap).sort((a,b)=>(a.position||0)-(b.position||0));
+  if(!phases.length)return panel('DevPath','roadmap',empty('Add a learning phase.'),button('Open','go',{to:'Roadmap'},'quiet'),'devpath-quick');
+  const current=phases.find(p=>recordProgress(p)<100)||phases.at(-1);
+  const value=recordProgress(current),idx=phases.indexOf(current);
+  return panel('DevPath','roadmap',`<div class="meta-row"><strong>${esc(current.title)}</strong>${pill('Phase '+(idx+1),'var(--green)')}</div><small>${value}% complete · ${items(current.topics).filter(t=>t.done).length} / ${items(current.topics).length} topics</small>${bar(value,'var(--green)')}
+    <div class="phase-line">${phases.slice(0,12).map((p,i)=>`<button type="button" data-act="edit-record" data-kind="roadmap" data-id="${esc(p.id)}" class="phase-step ${p.id===current.id?'active':''} ${recordProgress(p)===100?'done':''}" title="${esc(p.title)}">${mark(recordProgress(p)===100?'check':'roadmap','var(--green)')}<span>Phase ${i+1}</span></button>`).join('')}</div>`,button('View roadmap','go',{to:'Roadmap'},'quiet'),'devpath-quick');
+}
+function weekCard() {
+ const start=dateShift(selected,-weekday(selected));
+ return panel('Weekly schedule','calendar',`<div class="date-strip" aria-label="Week selector">${Array.from({length:7},(_,i)=>{
+   const date=dateShift(start,i);
+   return `<button type="button" class="btn" data-act="date" data-date="${date}" aria-pressed="${date===selected}"><small>${formatDate(date,{weekday:'short'})}</small><strong>${date.slice(8)}</strong><small>${esc(dayCount(date))}</small></button>`;
+ }).join('')}</div>`,button('View planner','open-week',{},'quiet'),'week-card');
+}
+function todayPage() {
+ const now=clockAt(),d=dayOf(),rows=ordered(d),active=activeTask(now);
+ const cp=rows.findIndex(t=>active?.task.id===t.id&&active.date===selected);
+ const start=routineView==='Routine'&&cp>=6?cp-2:0;
+ const quickRows=rows.slice(start);
+ const firstName=String(state.profile.name||'').trim();
+ return `<section class="hero"><h1>Good <em data-greet>${now.hour<12?'morning':'evening'}</em>${firstName?', '+esc(firstName):''}</h1><p>${shortMottos[weekday(now.date)]}</p><div class="meta-row mobile-current"><small data-live-date></small> <small data-clock></small></div></section>
+ <div class="dashboard">${dailyStats()}${currentRoutineCard(now,rows)}${focusCard()}${priorityCard()}
+ ${panel(selected===today()?"Today's Routine":'Routine · '+formatDate(selected),'calendar',`<div class="intro">${linkButton(dayCount(selected),'choose-date')} · ${esc(d.mode)} Mode</div>${routineView==='Timeline'?timeline(rows):''}<div class="routine scroll-routine">${quickRows.length?quickRows.map(t=>taskLine(t,selected,{detail:routineView==='Timeline'})).join(''):empty('No scheduled tasks for this date.')}</div>${button('View full day · '+rows.length+' tasks','go',{to:'Planner'},'quiet')}`,seg(['Routine','Timeline'],routineView,'routine-view'),'routine-panel highlight')}
+ ${wellnessQuick()}${coursesQuick()}${devpathQuick()}${weekCard()}${studyCard()}${academicCard()}${upcoming()}<div class="month-card">${calendar()}</div></div>`;
 }
 function render() {
   if (!state||!selected) return;
@@ -1175,7 +1211,10 @@ function render() {
   const selector=old?.dataset.act&&old.closest('#page')?{act:old.dataset.act,id:old.dataset.id,date:old.dataset.date}:null;
   const scroll=$('.scroll-routine')?.scrollTop;
   const fullFallback=$('.focus-room')?.classList.contains('full-fallback');
-  document.body.dataset.theme=state.prefs.theme;document.body.dataset.motion=state.prefs.motion;
+  state.prefs.theme=normalizeTheme(state.prefs.theme);
+  document.body.dataset.theme=state.prefs.theme;
+  document.querySelector('meta[name=theme-color]').content=state.prefs.theme==='Monsoon Notebook'?'#f3f2e6':state.prefs.theme==='Morning Garden'?'#f8f2e3':'#f9f0df';
+  document.body.dataset.motion=state.prefs.motion;
   document.body.dataset.density=state.prefs.density;document.body.dataset.layout=state.prefs.layout;
   renderNav();renderTop();
   const view={Today:todayPage,Planner:plannerPage,Focus:focusPage,Academic:academicPage,Projects:projectsPage,Roadmap:roadmapPage,Wellness:wellnessPage,Analytics:analyticsPage,Journal:journalPage,Settings:settingsPage};
@@ -1218,10 +1257,10 @@ function plannerPage() {
 function plannerWeek() {
   const start=dateShift(selected,-weekday(selected));
   return panel('Week of '+formatDate(start),'calendar',
-    `<div class="cards">${Array.from({length:7},(_,i)=>{
+    `<div class="week-planner-grid" aria-label="Weekly planner">${Array.from({length:7},(_,i)=>{
       const d=dateShift(start,i);
       const day=dayOf(d);
-      return `<section class="record" data-day-drop="${d}"><div class="list-row"><h3 class="grow">${linkButton(formatDate(d),'planner-date',{date:d})}</h3><small>${dayCount(d)}</small></div>
+      return `<section class="record ${d===selected?'is-selected':''}" data-day-drop="${d}"><div class="list-row"><h3 class="grow">${linkButton(formatDate(d),'planner-date',{date:d})}</h3><small>${dayCount(d)}</small></div>
       ${ordered(day).map(t=>taskLine(t,d,{planner:true})).join('')||empty('No tasks')}${button('Add task','task-edit',{date:d},'quiet','plus')}</section>`;
     }).join('')}</div>`,'','highlight');
 }
@@ -2329,7 +2368,7 @@ function editProfile() {
 function settingsPage() {
   const p=state.prefs;
   const form=(id,body,label)=>`<form id="${id}"><div class="fields">${body}</div><div class="form-actions actions">${submit(label)}</div></form>`;
-  return pageHead('Settings','Make DailyTrack fit your routine.')+
+  return pageHead('Settings','Make Daily Life fit your routine.')+
     `<div class="page-body two-columns"><div class="stack">
     ${panel('Profile','academic',`<div class="list-row"><img src="${esc(avatarSource())}" alt="" width="49" height="49" style="border-radius:50%;object-fit:cover"><div class="grow"><strong>${esc(state.profile.name||'My profile')}</strong><small>${esc([state.profile.university,state.profile.department,state.profile.semesterLabel].filter(Boolean).join(' · '))}</small></div></div>`,button('Edit profile','profile',{},'quiet','edit'))}
     ${panel('Appearance and time','sun',form('appearance-settings',
@@ -2382,6 +2421,7 @@ function validateBackup(data) {
   for(const k of shapes)assertMap(data[k],k);
   for(const k of ['sessions','manual','exams','assignments','projects','attendance','courses','semesters','roadmap','gradeScale','notifications','conflicts'])validateMapRecords(data[k],k);
   if(!zoneValid(data.prefs.zone))throw Error('Invalid time zone in backup.');
+  if(Object.hasOwn(legacyThemes,data.prefs.theme))data.prefs.theme=normalizeTheme(data.prefs.theme);
   for(const [k,v] of entries(prefChoices))if(!v.includes(data.prefs[k]))throw Error('Invalid preference '+k+'.');
   for(const k of ['target','water','focus','short','long'])if(!Number.isFinite(data.prefs[k])||data.prefs[k]<1||data.prefs[k]>1440)throw Error('Invalid preference '+k+'.');
   assertMap(data.prefs.weights,'weights');
@@ -2633,7 +2673,7 @@ const changes={
   'revision-date':e=>{if(validDate(e.value))openTemplate(e.dataset.id,e.value);}
 };
 function searchDialog() {
-  dialog('Search DailyTrack',`<label class="field">Search tasks, courses, deadlines, projects and journals<input type="search" id="search-box" autocomplete="off"></label><div id="search-results" class="log-list"></div>`);
+  dialog('Search Daily Life',`<label class="field">Search tasks, courses, deadlines, projects and journals<input type="search" id="search-box" autocomplete="off"></label><div id="search-results" class="log-list"></div>`);
   searchResults('');
 }
 function searchResults(text) {
@@ -2659,8 +2699,12 @@ Object.assign(actions,{
   'toast-close':()=>$('#toast').classList.remove('show'),
   undo:()=>{const action=undoAction;undoAction=null;$('#toast').classList.remove('show');action?.();},
   collapse:()=>{const body=document.body;body.dataset.collapsed=String(body.dataset.collapsed!=='true');store('dailytrack_v8_sidebar',body.dataset.collapsed==='true');renderNav();},
-  more:()=>dialog('More sections',`<nav class="mobile-menu" aria-label="More sections">${['Academic','Projects','Roadmap','Wellness','Journal','Settings'].map(navButton).join('')}</nav>`),
-  theme:()=>{state.prefs.theme=themes[(themes.indexOf(state.prefs.theme)+1)%themes.length];save();render();toast(state.prefs.theme);},
+  more:()=>dialog('More sections',`<nav class="mobile-menu" aria-label="More sections">${['Academic','Projects','Roadmap','Wellness','Analytics','Settings'].map(navButton).join('')}</nav>`),
+  theme:()=>{state.prefs.theme=themes[(themes.indexOf(normalizeTheme(state.prefs.theme))+1)%themes.length];save();render();toast(state.prefs.theme);},
+  'theme-picker':()=>dialog('Choose your theme',`<div class="theme-gallery">${themes.map((name,i)=>`<button type="button" class="theme-option" data-act="theme-select" data-value="${esc(name)}" aria-pressed="${name===state.prefs.theme}"><span class="theme-preview" data-preview="${esc(name)}"></span><strong>${esc(name)}</strong><small>${['Warm watercolor paper','Sage garden & morning sun','Rainwashed Bengal landscape'][i]}</small></button>`).join('')}</div>`),
+  'theme-select':({value})=>{if(!themes.includes(value))return;state.prefs.theme=value;save();closeDialog();render();toast(value);},
+  'open-week':()=>{plannerView='Week';goto('Planner');},
+  'current-focus':({id,date})=>{const t=dayOf(date).tasks[id];if(!t)return;if(timer.activity!=='ready'||timer.phase!=='focus'){goto('Focus');return;}focusLink({kind:'tasks',id,date},t.title);timerAction();},
   shortcuts:()=>dialog('Keyboard shortcuts',`<div class="list">${[['← / →','Previous or next date'],['1–7','Sunday through Saturday'],['/','Search'],['P','Start or pause focus'],['S','Planner'],['N','Journal'],['W','Wellness'],['R','Reset category filter'],['T','Switch theme'],['?','Show shortcuts']].map(([k,d])=>`<div class="list-row"><kbd>${k}</kbd><span>${d}</span></div>`).join('')}</div>`),
   print:()=>window.print()
 });

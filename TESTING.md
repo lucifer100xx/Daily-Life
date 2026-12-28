@@ -20,3 +20,12 @@ A hosted Supabase project was unavailable, so live sign-in, signup confirmation 
 
 The V7 HTML backup SHA-256 is `0DA4EE33188A42AF4726465C2CD6B7354062D705C0B929AF7B9CE1F9A7BA1F31`.
 
+
+## Watercolor edition — December 28, 2026
+
+- New browser regression: `tests/browser-themes.py`; use a local static server and Chromium with an isolated synthetic workspace, blocking the external stats/cloud endpoints.
+- Exactly three supported themes, visual snapshots at 1440×1000 and 390×844; 18 theme/viewport combinations (320, 390, 768, 1024, 1440, 1920) with no horizontal viewport overflow.
+- All ten existing pages rendered; current routine, actual study minutes, actual course/DevPath data and weekly planner; no lost historical synthetic journal or preference after reload.
+- Legacy V8 theme values map without deleting other fields; unsupported backup theme rejected.
+- Existing timer starts/pauses; mobile navigation and seven scrollable weekly columns verified.
+- Service worker installs (all local assets present); offline refresh preserves journal and selected theme. No local HTTP errors or app JS exceptions. Production Supabase and native-device installation were not tested in this run.
