@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2iBC1jUGUY9SWH7GFf2R/EFYESGOWeh0aO/aE3HMzUQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-OHSPDZB4pLEQQeEqxn4O3XuLtS8dYZLehW/wH6dTnWc=' https://stats.zerostudio.tech; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co https://stats.zerostudio.tech; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080c12">
 <meta name="description" content="DailyTrack is an offline-first personal planner, study timer and reflection journal.">
@@ -2070,7 +2070,9 @@ Object.assign(actions,{
 
 // Optional Supabase sync. The local workspace also works without an account.
 const configKey='dailytrack_supabase_config_v1';
-let config=safe(configKey,null), account=null, cloudRevision=0, syncMessage='', syncError=false, syncBusy=false, syncAgain=false, syncTimer, retryTimer, retryDelay=3000;
+const defaultConfig={url:'https://xeuxhdtmpkiduwkbhojh.supabase.co',key:'sb_publishable_KsoKoKp43e5KwJxaHkE1hg_raOKlKm3'};
+let config=safe(configKey,null);if(!config||!config.url||!config.key)config=defaultConfig;
+let account=null, cloudRevision=0, syncMessage='', syncError=false, syncBusy=false, syncAgain=false, syncTimer, retryTimer, retryDelay=3000;
 const accountScope=(url,id)=>new URL(url).hostname+':'+id;
 const authKey=()=>config?'dailytrack_v8_auth:'+new URL(config.url).hostname:'dailytrack_v8_auth';
 const baseKey=key=>'dailytrack_v8_cloud_base:'+key;
@@ -2279,11 +2281,9 @@ function cloudDialog() {
   const status=cloudStatus();
   const signIn=account?`<p>Connected as <strong>${esc(account.user.email||'Supabase account')}</strong></p><p class="muted">This account has its own local workspace. Import your device backup when you want to move local records into it.</p><div class="actions">${button('Sync now','sync-now',{},'primary','cloud')}${button('Sign out','signout')}</div>`:
     `<form id="cloud-auth" class="fields">${field('email','Email','','email',{required:true})}${field('password','Password','','password',{required:true,min:8})}
-      <div class="wide actions">${submit('Sign in')}<button type="submit" value="signup" class="btn">Create account</button></div></form>`;
+      <div class="wide actions">${submit('Sign in')}<button type="submit" value="signup" class="btn">Create account</button><button type="submit" value="forgot" class="btn" formnovalidate>Forgot password</button></div></form>`;
   dialog('Cloud sync',`<div class="page-body"><p id="sync-status" role="status">${esc(syncMessage||status.text+' · Your data saves on this device.')}</p>${signIn}
-    <details ${config?'':'open'}><summary>Supabase connection</summary><form id="cloud-config" class="fields" style="margin-top:10px">
-    ${field('url','Project URL',config?.url,'url',{required:true})}${field('key','Publishable or legacy anon key',config?.key,'password',{required:true})}
-    <div class="wide actions">${submit('Save connection')}</div></form></details></div>`);
+    <p class="muted">Just sign in — your routine syncs automatically to your account. New here? Create account. Forgot password? Use the button above.</p></div>`);
 }
 Object.assign(actions,{
   cloud:cloudDialog,
@@ -2705,8 +2705,16 @@ const submitForms={
     config=value;store(configKey,value);showCloudStatus('Connection saved. Sign in with your Supabase account.');cloudDialog();
   },
   'cloud-auth':async(fd,evt)=>{
+    const email=String(fd.get('email')).trim();
+    if(evt.submitter?.value==='forgot'){
+      if(!email)throw Error('Type your email first, then tap Forgot password.');
+      showCloudStatus('Sending reset email…');
+      await requestCloud('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',json:{email}});
+      showCloudStatus('Reset email sent. Open the link in your inbox (check spam too), then you will be signed in here.');
+      cloudDialog();return;
+    }
     showCloudStatus('Connecting…');
-    const signed=await authenticate(evt.submitter?.value==='signup'?'signup':'signin',String(fd.get('email')).trim(),String(fd.get('password')));
+    const signed=await authenticate(evt.submitter?.value==='signup'?'signup':'signin',email,String(fd.get('password')));
     if(signed)cloudDialog();
   }
 };
@@ -2839,5 +2847,6 @@ init();
 
 
 </script>
+<script src="https://stats.zerostudio.tech/tracker.js" data-site="daily-life" defer></script>
 </body>
 </html>
