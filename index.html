@@ -501,7 +501,7 @@ const SCH=[
 // Calendar, source timetable, and durable workspace model
 const $ = (selector, el = document) => el.querySelector(selector);
 const $$ = (selector, el = document) => [...el.querySelectorAll(selector)];
-const clone = structuredClone;
+const clone = globalThis.structuredClone ? structuredClone : (v => v===undefined ? v : JSON.parse(JSON.stringify(v)));
 const safe = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 };
@@ -2895,7 +2895,7 @@ function tick() {
 document.addEventListener('visibilitychange',()=>{animateState();if(!document.hidden){tick();if(account&&state.prefs.autoSync)cloudSync();}});
 window.addEventListener('focus',()=>{tick();});
 async function init() {
-  await openDurability();
+  await Promise.race([openDurability(),new Promise(r=>setTimeout(r,2500))]);
   state=loadLocal();
   route=currentRoute();
   selected=lastToday=today();month=selected.slice(0,7)+'-01';
@@ -2907,7 +2907,7 @@ async function init() {
   if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
   initCloud().catch(e=>showCloudStatus(e.message,true));
 }
-init();
+init().catch(e=>{const p=$('#page');if(p)p.innerHTML='<section class="panel"><h2>Daily Life could not start</h2><p>'+esc(e?.message||e)+'</p><p>Please reload the page. Your saved data is not deleted.</p></section>';});
 
 
 </script>
