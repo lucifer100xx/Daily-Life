@@ -956,7 +956,7 @@ const submit = title => `<button type="submit" class="btn primary">${esc(title)}
 const seg = (options, value, act) => `<div class="actions seg">${options.map(x=>`<button type="button" class="btn" aria-pressed="${x===value}" data-act="${act}" data-value="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
 const labelledSelect = (label, content) => `<label class="field"><span>${esc(label)}</span>${content}</label>`;
 const currentRoute = () => Object.hasOwn(routes,location.hash.slice(1))?location.hash.slice(1):'Today';
-let route='Today', focusRenderCache='', month='', routineView='Routine', categoryFilter='all', plannerView='Day', projectView='List', academicView='Semesters', analyticsRange='Week', journalFilter={}, dragItem=null;
+let route='Today', focusRenderCache='', month='', routineView='Routine', categoryFilter='all', plannerView='Day', projectView='List', academicView='Semesters', examFilter='All', analyticsRange='Week', journalFilter={}, dragItem=null;
 let toastTimer, dialogSubmit;
 const actions = {};
 function toast(message,undo=null,sticky=false) {
@@ -1768,10 +1768,23 @@ function academicPage() {
       <div class="actions">${button('Edit semester','edit-record',{kind:'semesters',id:s.id})}${button('View courses','semester-courses',{id:s.id},'quiet','right')}</div></article>`).join('')||empty('Add your first semester.')}</div>`,button('Add semester','edit-record',{kind:'semesters'},'primary','plus'));
   } else if(academicView==='Courses') {
     content=panel('Courses','academic',`<div class="cards">${filteredCourses().map(courseCard).join('')||empty('No courses in this semester.')}</div>`,button('Add course','edit-record',{kind:'courses'},'primary','plus'));
-  } else if(['Exams','Assignments'].includes(academicView)) {
-    const kind=academicView.toLowerCase();
+  } else if(academicView==='Exams') {
+    const all=items(state.exams).sort((a,b)=>a.due.localeCompare(b.due));
+    const list=all.filter(r=>examFilter==='All'||(r.type||'Other')===examFilter);
+    const upcoming=list.filter(r=>r.due>=today()&&r.status!=='Completed');
+    const past=list.filter(r=>r.due<today()||r.status==='Completed').reverse();
+    const next=upcoming[0];
+    const filters=seg(['All','CT','Lab Final','Midterm','Final','Quiz','Viva'],examFilter,'exam-filter');
+    const quick=['CT','Lab Final','Midterm','Final'].map(t=>button('Add '+t,'add-exam',{type:t},'','plus')).join('');
+    const head=next?`<p class="intro">Next exam: <strong>${esc(next.title)}</strong> · ${esc(next.type||'Exam')} · ${esc(deadlineLabel(next.due))}${next.time?' · '+esc(timeLabel(next.time)):''}</p>`:'<p class="intro">No upcoming exam. Add a CT, Lab Final, Midterm or Final manually below.</p>';
+    content=panel('Exam Tracker','calendar',head+`<div class="actions">${filters}</div><div class="actions" style="margin:10px 0">${quick}</div>
+      <h3>Upcoming (${upcoming.length})</h3><div class="cards">${upcoming.map(r=>deadlineCard('exams',r)).join('')||empty('No upcoming exams in this filter.')}</div>
+      ${past.length?`<h3 style="margin-top:16px">Done / past (${past.length})</h3><div class="cards">${past.map(r=>deadlineCard('exams',r)).join('')}</div>`:''}`,
+      button('Add exam','edit-record',{kind:'exams'},'primary','plus'));
+  } else if(academicView==='Assignments') {
+    const kind='assignments';
     const list=items(state[kind]).sort((a,b)=>a.due.localeCompare(b.due));
-    content=panel(academicView,kind==='exams'?'calendar':'clipboard',`<div class="cards">${list.map(r=>deadlineCard(kind,r)).join('')||empty('No '+kind+' recorded.')}</div>`,button('Add '+recordLabels[kind],'edit-record',{kind},'primary','plus'));
+    content=panel(academicView,'clipboard',`<div class="cards">${list.map(r=>deadlineCard(kind,r)).join('')||empty('No '+kind+' recorded.')}</div>`,button('Add '+recordLabels[kind],'edit-record',{kind},'primary','plus'));
   } else if(academicView==='Attendance') {
     const records=items(state.attendance).sort((a,b)=>b.date.localeCompare(a.date));
     const a=attendanceRate(records);
@@ -1831,7 +1844,7 @@ function recordFields(kind,r) {
       numeric('target','Study target in minutes',r.target,0,10080)+choose('grade','Grade from scale',r.grade,scaleChoices())+
       numeric('gradePoints','Grade points (optional override)',r.gradePoints,0,100,.01)+progress+
       area('schedule','Class routine (days, times, rooms)',r.schedule)+area('notes','Lecture notes',r.notes)+area('resources','Resource URLs (one per line)',r.resources);
-    case 'exams':return title+course+due+field('time','Exam time',r.time,'time')+field('room','Room',r.room)+field('type','Exam type',r.type)+
+    case 'exams':return title+course+due+field('time','Exam time',r.time,'time')+field('room','Room',r.room)+choose('type','Exam type',r.type||'CT',[...new Set(['CT','Lab Final','Midterm','Final','Quiz','Viva','Other',r.type].filter(Boolean))])+
       choose('status','Status',r.status||'Pending',['Pending','In Progress','Completed'])+choose('revision','Revision status',r.revision||'Not started',['Not started','Reviewing','Revised'])+progress+field('result','Result',r.result)+reminders+area('description','Syllabus',r.description)+sub('Chapters (one per line)');
     case 'assignments':return title+course+due+field('time','Due time',r.time,'time')+
       choose('type','Type',r.type||'assignment',[['assignment','Assignment'],['lab','Lab report'],['other','Other']])+priority+progress+
@@ -1904,6 +1917,8 @@ Object.assign(actions,{
     } else focusLink({kind,id},r.title);
   },
   'academic-tab':({value})=>{academicView=value;render();},
+  'exam-filter':({value})=>{examFilter=value;render();},
+  'add-exam':({type})=>openRecord('exams',null,{type,title:type+' — '}),
   'academic-go':({tab})=>{academicView=tab;goto('Academic');},
   'semester-courses':({id})=>{state.profile.semester=id;save();academicView='Courses';render();},
   'project-tab':({value})=>{projectView=value;render();},
